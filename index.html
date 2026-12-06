@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>28天表达力刻意练习工作台</title>
+  <style>
+    :root {
+      --bg-paper: #FAF7F2;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2ECE1;
+      --bg-tint: #E9F1ED;
+      --bg-amber-tint: #FDF2EA;
+      --border-soft: #E5DEC9;
+      --border-strong: #CFC4AA;
+      --text-main: #222925;
+      --text-secondary: #56615B;
+      --text-muted: #848E88;
+      --primary: #1F5E4B;
+      --primary-hover: #17493A;
+      --accent: #C96A2B;
+      --accent-hover: #B0581E;
+      --success: #237A57;
+      --danger: #B94A48;
+      --shadow-sm: 0 2px 8px rgba(34, 41, 37, 0.04);
+      --shadow-md: 0 8px 24px rgba(34, 41, 37, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-paper);
+      background-image: radial-gradient(#DED6C3 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .hero-left {
+      max-width: 620px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--bg-tint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 11px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    /* Stats Strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: var(--font-mono);
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #338B6F);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    /* Mode Tabs */
+    .mode-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .week-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .week-tab {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .week-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .week-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Main Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Column: Day List + Random Prompt */
+    .sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .week-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .day-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-item:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .day-item.selected {
+      background: var(--bg-tint);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .day-item.completed {
+      border-left: 4px solid var(--success);
+    }
+
+    .day-item-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .day-item-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .day-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .tag-pill.amber {
+      background: var(--bg-amber-tint);
+      color: var(--accent);
+    }
+
+    .tag-pill.green {
+      background: var(--bg-tint);
+      color: var(--primary);
+    }
+
+    .day-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      color: transparent;
+      background: #fff;
+    }
+
+    .day-item.completed .status-dot {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Random Prompt Widget */
+    .prompt-box {
+      background: var(--bg-paper);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin: 10px 0 12px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .prompt-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .prompt-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .select-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    /* Right Column: Practice Studio */
+    .studio-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .studio-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .studio-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .studio-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .studio-goal {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .studio-nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Mission & Steps */
+    .mission-box {
+      background: var(--bg-amber-tint);
+      border: 1px solid #F1D3BE;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .mission-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .mission-topic {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .mission-examples {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    .section-block {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+
+    .section-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      display: flex;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-main);
+      align-items: flex-start;
+    }
+
+    .step-index {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Outline Scratchpad */
+    .outline-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .outline-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .outline-field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .outline-field input {
+      padding: 7px 10px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .outline-field input:focus,
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(31, 94, 75, 0.12);
+    }
+
+    /* Timer Card */
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      margin: 8px 0;
+      letter-spacing: 0.03em;
+    }
+
+    .timer-display.running {
+      color: var(--primary);
+    }
+
+    .timer-display.done {
+      color: var(--accent);
+    }
+
+    .timer-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .preset-btn.active {
+      background: var(--bg-tint);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .timer-tip {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Self-check & Filler Counter */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filler-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filler-info {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .filler-counter {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .filler-num {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      min-width: 24px;
+      text-align: center;
+      color: var(--accent);
+    }
+
+    /* Reflection Notes */
+    .notes-textarea {
+      width: 100%;
+      min-height: 98px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-soft);
+      background: var(--bg-surface);
+      font-size: 13.5px;
+      line-height: 1.6;
+      resize: vertical;
+      color: var(--text-main);
+    }
+
+    .rating-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .star-btn {
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 12.5px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .star-btn.active {
+      background: var(--bg-amber-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .studio-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .save-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* All 28 Days Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .mini-day {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mini-day:hover {
+      border-color: var(--border-strong);
+    }
+
+    .mini-day.selected {
+      border-color: var(--primary);
+      background: var(--bg-tint);
+    }
+
+    .mini-day.completed {
+      background: #E8F4EE;
+      border-color: #9BCAB5;
+    }
+
+    .mini-day-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .mini-day-tag {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 30, 27, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      max-width: 780px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border-soft);
+      padding: 24px 26px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .framework-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .framework-card h4 {
+      font-size: 15px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .framework-card p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .framework-example {
+      background: var(--bg-surface);
+      border-left: 3px solid var(--accent);
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--text-main);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      z-index: 1200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .overview-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .outline-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 18px;
+      }
+      .studio-card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-left">
+        <div class="hero-badge">✦ 综合通用型 · 28 天刻意练习计划</div>
+        <h1>表达力刻意练习工作台</h1>
+        <p>每天 15 分钟：先搭框架，再计时开口，最后自检复盘。所有打卡与笔记均保存在本地浏览器中。</p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-outline" id="btnToggleOverview">总览 28 天</button>
+        <button class="btn btn-primary" id="btnOpenFrameworks">框架速查卡</button>
+        <button class="btn btn-outline" id="btnOpenData">导入/导出</button>
+      </div>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats-grid" aria-label="练习统计">
+      <div class="stat-card">
+        <span class="stat-label">累计完成天数</span>
+        <span class="stat-value" id="statCompleted">0 / 28</span>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">连续打卡（按天序号）</span>
+        <span class="stat-value" id="statStreak">0 天</span>
+        <span class="stat-sub" id="statNextHint">建议从 Day 01 开始</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">当前阶段</span>
+        <span class="stat-value" id="statPhase" style="font-size: 18px; line-height: 1.4;">第 1 周 · 结构期</span>
+        <span class="stat-sub" id="statPhaseSub">建立“先说结论”的习惯</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">累计记录笔记</span>
+        <span class="stat-value" id="statNotes">0 篇</span>
+        <span class="stat-sub">复盘是进步最快的方式</span>
+      </div>
+    </section>
+
+    <!-- Optional 28-Day Full Grid -->
+    <section class="panel hidden" id="overviewPanel" style="margin-bottom: 20px;">
+      <div class="panel-header">
+        <span class="panel-title">28 天全周期地图（点击任意一天跳转）</span>
+        <button class="btn btn-ghost btn-sm" id="btnCloseOverview">收起</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </section>
+
+    <!-- Week Selector -->
+    <nav class="mode-bar" aria-label="周阶段切换">
+      <div class="week-tabs" id="weekTabs"></div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Sidebar -->
+      <aside class="sidebar-stack">
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title" id="weekPanelTitle">第 1 周任务</span>
+            <span class="tag-pill green" id="weekProgressBadge">0/7</span>
+          </div>
+          <div class="week-desc" id="weekDesc"></div>
+          <div class="day-list" id="dayList"></div>
+        </section>
+
+        <!-- Random Prompt Generator -->
+        <section class="panel">
+          <div class="panel-header">
+            <span class="panel-title">即兴随机抽题器</span>
+            <span class="tag-pill amber">随时加练</span>
+          </div>
+          <select class="select-input" id="promptCategory" aria-label="抽题分类">
+            <option value="all">全部题库（综合随机）</option>
+            <option value="prep">观点表达（PREP）</option>
+            <option value="star">个人故事（STAR）</option>
+            <option value="scqa">职场沟通（SCQA）</option>
+            <option value="object">身边物品 60 秒即兴</option>
+            <option value="debate">正反双视角思辨</option>
+          </select>
+          <div class="prompt-box" id="randomPromptBox">
+            <div class="prompt-text" id="randomPromptText">点击下方“抽取一题”，用 5 秒构思后直接打开右侧计时器开讲。</div>
+            <div class="prompt-hint" id="randomPromptHint">推荐框架：等待抽取</div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-accent" style="flex: 1;" id="btnDrawPrompt">🎲 抽取一题</button>
+            <button class="btn btn-outline btn-sm" id="btnUseInTimer">用 60 秒练习</button>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Main Studio -->
+      <section class="studio-card" id="studioCard">
+        <div class="studio-top">
+          <div>
+            <div class="studio-badges">
+              <span class="tag-pill green" id="studioDayBadge">DAY 01</span>
+              <span class="tag-pill amber" id="studioFrameworkBadge" style="cursor: pointer;" title="点击查看该框架说明">PREP 框架 ⓘ</span>
+              <span class="tag-pill" id="studioDurationBadge">建议耗时 15 分钟</span>
+            </div>
+            <h2 class="studio-title" id="studioTitle">加载中...</h2>
+            <p class="studio-goal" id="studioGoal"></p>
+          </div>
+          <div class="studio-nav">
+            <button class="btn btn-outline btn-sm" id="btnPrevDay">← 上一天</button>
+            <button class="btn btn-outline btn-sm" id="btnNextDay">下一天 →</button>
+          </div>
+        </div>
+
+        <!-- Today's Mission -->
+        <div class="mission-box">
+          <div class="mission-label">今日练习题目与任务</div>
+          <div class="mission-topic" id="studioTopic"></div>
+          <div class="mission-examples" id="studioExample"></div>
+        </div>
+
+        <!-- Steps + Timer -->
+        <div class="two-col">
+          <div class="section-block">
+            <div class="section-heading">
+              <span>今日 3 步练法</span>
+              <span style="font-size: 12px; color: var(--text-muted);">先写关键词再开口</span>
+            </div>
+            <ul class="steps-list" id="studioSteps"></ul>
+
+            <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border-strong);">
+              <div class="section-heading" style="margin-bottom: 4px;">
+                <span>开口前草稿提纲（只写关键词，不要写整段话）</span>
+              </div>
+              <div class="outline-grid" id="outlineGrid"></div>
+            </div>
+          </div>
+
+          <div class="section-block" style="display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="section-heading">
+                <span>口头输出计时器</span>
+                <span class="tag-pill" id="timerModeLabel">倒计时</span>
+              </div>
+              <div class="timer-display" id="timerDisplay">01:00</div>
+              <div class="timer-presets" id="timerPresets">
+                <button class="preset-btn" data-sec="30">30秒 电梯版</button>
+                <button class="preset-btn active" data-sec="60">1分钟 标准</button>
+                <button class="preset-btn" data-sec="120">2分钟 展开</button>
+                <button class="preset-btn" data-sec="180">3分钟 深度</button>
+              </div>
+              <div class="timer-controls">
+                <button class="btn btn-primary" id="btnTimerToggle">开始计时</button>
+                <button class="btn btn-outline" id="btnTimerReset">重置</button>
+              </div>
+            </div>
+            <div class="timer-tip">
+              💡 建议打开手机自带录音机同步录音，讲完后回听 1 遍，效果翻倍。
+            </div>
+          </div>
+        </div>
+
+        <!-- Checklist & Reflection -->
+        <div class="two-col">
+          <div class="section-block">
+            <div class="section-heading">
+              <span>表达质量自检清单</span>
+              <span style="font-size: 12px; color: var(--text-muted);" id="checkCountBadge">0/4</span>
+            </div>
+            <div class="checklist" id="studioChecklist"></div>
+
+            <div class="filler-bar">
+              <div class="filler-info">
+                <strong>口头禅计数器</strong><br />
+                <span>回听时每出现一次“嗯/那个/就是/然后”点一下</span>
+              </div>
+              <div class="filler-counter">
+                <button class="btn btn-outline btn-sm" id="btnFillerMinus">-</button>
+                <span class="filler-num" id="fillerCount">0</span>
+                <button class="btn btn-accent btn-sm" id="btnFillerPlus">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <span>今日复盘笔记</span>
+              <span style="font-size: 12px; color: var(--text-muted);" id="noteSaveStatus">自动保存</span>
+            </div>
+            <textarea
+              class="notes-textarea"
+              id="studioNotes"
+              placeholder="记录今天最卡壳的一句话、发现的口头禅，或者更好的替换说法..."
+            ></textarea>
+            <div class="rating-row">
+              <span style="font-size: 12.5px; color: var(--text-secondary);">今日流畅度自评：</span>
+              <div class="stars" id="ratingStars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer Action -->
+        <div class="studio-footer">
+          <span class="save-hint" id="studioStatusHint">提示：完成练习并简单复盘后，点击右侧按钮打卡。</span>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn btn-outline" id="btnClearDay">清空当天记录</button>
+            <button class="btn btn-primary" id="btnCompleteDay" style="min-width: 150px;">完成今日打卡 ✓</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Framework Cheat-sheet Modal -->
+  <div class="modal-backdrop" id="frameworkModal" role="dialog" aria-modal="true" aria-labelledby="frameworkModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="frameworkModalTitle">核心表达框架速查卡</h3>
+        <button class="btn btn-ghost btn-sm" data-close="frameworkModal">关闭 ✕</button>
+      </div>
+      <div id="frameworkCardsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Data Export/Import Modal -->
+  <div class="modal-backdrop" id="dataModal" role="dialog" aria-modal="true" aria-labelledby="dataModalTitle">
+    <div class="modal" style="max-width: 560px;">
+      <div class="modal-header">
+        <h3 id="dataModalTitle">进度备份与管理</h3>
+        <button class="btn btn-ghost btn-sm" data-close="dataModal">关闭 ✕</button>
+      </div>
+      <p style="font-size: 13.5px; color: var(--text-secondary); margin-bottom: 14px;">
+        你的打卡状态、关键词提纲、复盘笔记和自检记录均保存在当前浏览器的 <code>localStorage</code> 中。换设备或清理缓存前，建议导出 JSON 备份。
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+        <button class="btn btn-primary" id="btnExportJson">⬇ 导出进度 JSON</button>
+        <label class="btn btn-outline" style="cursor: pointer;">
+          ⬆ 导入进度 JSON
+          <input type="file" id="importJsonInput" accept=".json,application/json" style="display: none;" />
+        </label>
+        <button class="btn btn-outline" id="btnResetAll" style="color: var(--danger); border-color: #E2B8B7;">重置全部 28 天进度</button>
+      </div>
+      <div style="font-size: 12px; color: var(--text-muted);">
+        提示：导出的文件只包含你的个人练习数据，纯本地读写，不会上传到任何服务器。
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "expr_practice_studio_v1";
+
+      const WEEKS = [
+        {
+          id: 1,
+          shortTitle: "第 1 周 · 建立结构",
+          fullTitle: "第 1 周：理清逻辑，学会“先说结论”",
+          desc: "重点解决“想到哪说到哪、铺垫太长找不到重点”的问题。用 PREP 和总分总框架强迫自己前 10 秒亮出观点。"
+        },
+        {
+          id: 2,
+          shortTitle: "第 2 周 · 提炼精简",
+          fullTitle: "第 2 周：信息压缩，提升语言精准度",
+          desc: "重点解决“啰嗦、车轱辘话、形容词泛滥”的问题。练习抓主干、用短句、用大白话转述复杂内容。"
+        },
+        {
+          id: 3,
+          shortTitle: "第 3 周 · 画面故事",
+          fullTitle: "第 3 周：故事化与细节感，让表达有感染力",
+          desc: "重点解决“说话干巴巴、像念流水账”的问题。用 STAR 和感官细节把一件事讲生动、讲出价值。"
+        },
+        {
+          id: 4,
+          shortTitle: "第 4 周 · 即兴抗压",
+          fullTitle: "第 4 周：即兴反应、说服力与节奏脱敏",
+          desc: "重点解决“一紧张就忘词、被追问就卡壳”的问题。练习 SCQA 说服、双视角思辨以及用停顿代替口头禅。"
+        }
+      ];
+
+      const FRAMEWORKS = {
+        PREP: {
+          name: "PREP 观点表达法",
+          useFor: "日常表达观点、回答“你怎么看”、即兴发言",
+          slots: ["P · 核心结论", "R · 原因理由", "E · 具体例子", "P · 重申结论"],
+          desc: "先抛结论，再讲 1–2 个理由，配一个具体案例支撑，最后收尾呼应。",
+          example: "【P】我建议每天坚持 15 分钟早读。【R】因为它能帮大脑迅速进入输出状态，同时积累语感。【E】我上个月试着每天读两段播客稿，两周后开会发言明显更顺了。【P】所以每天 15 分钟早读投入小、回报很稳。"
+        },
+        "总分总": {
+          name: "总—分—总（黄金三点法）",
+          useFor: "做总结、列计划、条理化介绍一件事",
+          slots: ["总 · 一句话概括", "分1 · 第一点", "分2 · 第二点", "总 · 收束总结"],
+          desc: "先告诉听众“我有三点想法”，再用“第一、第二、第三”路标词串联，最后收尾。",
+          example: "【总】这次活动复盘主要有三个收获。【分】第一是提前两天彩排避免了设备故障；第二是分工表写到了具体责任人；第三是现场留了机动人员。【总】下次我们直接沿用这套流程。"
+        },
+        "费曼压缩": {
+          name: "30秒信息压缩 / 费曼转述法",
+          useFor: "转述文章、汇报进展、向非专业人士解释概念",
+          slots: ["核心主题", "关键变化/原理", "生活化比喻", "一句话 takeaway"],
+          desc: "剥掉所有修饰词和专业黑话，只留“谁在什么背景下做了什么，结果怎样”，或者用身边常见事物打比方。",
+          example: "“缓存”就像你把常用的钥匙放在玄关盘子里，而不是每次出门都回卧室翻抽屉，所以拿取速度会快很多。"
+        },
+        STAR: {
+          name: "STAR 故事讲述法",
+          useFor: "讲个人经历、复盘项目、面试答题、分享踩坑经验",
+          slots: ["S · 当时背景", "T · 面临任务", "A · 你的行动", "R · 结果与收获"],
+          desc: "把一件事讲成有起伏的小故事，重点篇幅放在 A（你具体做了什么选择和动作）和 R（带来了什么改变）。",
+          example: "【S】上周临近下班系统突然报错。【T】必须在 1 小时内恢复线上服务。【A】我先回滚了最近一次配置，再对照日志定位到超时参数并调整。【R】25 分钟后恢复正常，之后我们还补了上线前检查清单。"
+        },
+        SCQA: {
+          name: "SCQA 说服与汇报法",
+          useFor: "提建议、推动他人行动、工作汇报、解决分歧",
+          slots: ["S · 共同背景", "C · 痛点冲突", "Q · 引发的问题", "A · 你的解决方案"],
+          desc: "先用大家都认同的事实拉齐频道，再指出眼前的卡点，顺理成章引出你的方案。",
+          example: "【S】目前大家每天都会同步工作进度。【C】但群消息太碎，重要问题常被刷掉。【Q】怎么在不增加大家负担的前提下集中追踪？【A】建议每天固定下午 5 点填一张三行共享表。"
+        },
+        "正反合": {
+          name: "正—反—合 思辨框架",
+          useFor: "讨论争议话题、权衡利弊、展现思考深度",
+          slots: ["正 · 合理之处", "反 · 局限风险", "合 · 我的平衡立场", "条件 · 适用边界"],
+          desc: "不非黑即白，先肯定一方面，再指出另一面的代价，最后给出带前提条件的清晰立场。",
+          example: "【正】居家办公省去了通勤，专注整块任务效率更高。【反】但新同事融入和临时协同会变慢。【合】因此我更倾向于一周 3 天到岗、2 天居家，把协同和专注分开。"
+        }
+      };
+
+      const DAYS = [
+        // Week 1: Days 1-7
+        {
+          day: 1, week: 1, title: "先说结论：喜欢的食物或饮品",
+          framework: "PREP", duration: "15分钟",
+          goal: "打破“先绕一大圈背景才说重点”的习惯，前 5 秒亮明观点。",
+          topic: "向朋友推荐一道你最喜欢的食物或饮品，并说明为什么值得试一次。",
+          example: "示例切入：“我最推荐楼下那家店的番茄牛腩面（P），原因有两个……比如上周加班后吃了一碗（E），所以你一定要试试（P）。”",
+          steps: [
+            "在下方提纲格里填好 PREP 的 4 个关键词（不超过 20 个字）。",
+            "打开计时器设为 1 分钟，不看整句稿子，一口气说完。",
+            "回听录音：检查前 10 秒内有没有说出“我推荐什么”。"
+          ],
+          checks: [
+            "前 10 秒内说出了明确结论",
+            "包含了至少 1 个具体理由和 1 个例子",
+            "结尾重新呼应了推荐态度",
+            "回听了一遍自己的录音并完成自检"
+          ]
+        },
+        {
+          day: 2, week: 1, title: "用“三点法”介绍你的日常一天",
+          framework: "总分总", duration: "15分钟",
+          goal: "练习使用“路标词”（主要有三点 / 第一、第二、第三），让听众跟得上你的思路。",
+          topic: "用 1 分钟概括你最近一周的生活状态或日常作息。",
+          example: "示例切入：“我最近一周的状态可以用三个词总结：忙碌、规律、有一点小突破。第一……第二……第三……”",
+          steps: [
+            "先想好 1 个总括词 + 3 个支撑点，填入提纲。",
+            "刻意大声念出“第一、第二、第三”作为停顿路标。",
+            "控制每一点大约 15 秒，总时长不超过 60 秒。"
+          ],
+          checks: [
+            "开头有明确的“总括句”（比如“有三个特点”）",
+            "清晰使用了“第一/第二/第三”路标词",
+            "各点之间没有互相重复",
+            "结尾有一句自然收束"
+          ]
+        },
+        {
+          day: 3, week: 1, title: "推荐一部电影、书或播客",
+          framework: "PREP", duration: "15分钟",
+          goal: "学会用“适合什么样的人+具体收获”来说服别人，而不是只说“特别好看”。",
+          topic: "向一个兴趣完全不确定的朋友，推荐一部你喜欢电影/书/视频。",
+          example: "避免只说“它很感人、特效很棒”；改成“它最打动我的是把普通人面对焦虑的过程拍得很真实，尤其第 X 幕……”。",
+          steps: [
+            "明确你的推荐结论，只选 1 个最打动你的点展开，不要把剧情从头剧透到尾。",
+            "用 1 分钟录音输出，重点把“例子（E）”讲具体。",
+            "统计回听时是否出现了“超级”“特别”“反正就是很好”等空洞词汇。"
+          ],
+          checks: [
+            "没有从头到尾复述全部剧情",
+            "说清了“推荐它的核心理由”",
+            "给出了一个具体片段或金句作为例子",
+            "口头禅次数比前两天有所减少"
+          ]
+        },
+        {
+          day: 4, week: 1, title: "拒绝一个不太合理的小请求",
+          framework: "PREP", duration: "15分钟",
+          goal: "练习温和而坚定地表达边界：先给态度，再给原因，给替代方案。",
+          topic: "朋友/同事临时让你周末帮忙处理一件本不属于你的杂事，你没法接，怎么温和拒绝？",
+          example: "示例结构：“这周六我确实排不开（P），因为家里提前约好了体检和聚餐（R），不过我可以周一早上发你一份之前整理好的模板（替代方案）。”",
+          steps: [
+            "用 PREP 思路构思：结论（婉拒）→ 原因（简短真实）→ 替代方案 → 礼貌收尾。",
+            "注意语气：不要不断道歉解释 5 遍，解释超过 2 句反而显得心虚。",
+            "分别用“温和版”和“干脆版”各说一遍，体会语速差异。"
+          ],
+          checks: [
+            "前两句话就清晰表达了“这次做不到”",
+            "理由简短不啰嗦（不超过 2 句）",
+            "提供了力所能及的替代建议",
+            "语气平稳，没有过度讨好或生硬"
+          ]
+        },
+        {
+          day: 5, week: 1, title: "观点表态：生活里一个小习惯的价值",
+          framework: "PREP", duration: "15分钟",
+          goal: "练习把日常感悟提炼成清晰观点，形成有说服力的小短讲。",
+          topic: "聊一个你认为性价比极高的小习惯（如记账、散步、睡前放空、列清单等）。",
+          example: "示例：“我认为每天睡前写 3 件明日要做的事，是缓解焦虑最简单的习惯……”",
+          steps: [
+            "写下 PREP 提纲：结论 + 2 个好处 + 你自己的亲身变化 + 重申。",
+            "设置 90 秒或 2 分钟计时，练习把理由和例子衔接自然。",
+            "检查是否使用了“因为……所以……举个例子……”等连接词。"
+          ],
+          checks: [
+            "开头观点一句话说清，不含糊",
+            "理由和例子之间有明确的逻辑连接词",
+            "加入了自己真实体会的细节",
+            "控制在了设定时间内完成收尾"
+          ]
+        },
+        {
+          day: 6, week: 1, title: "用三句话总结本周的收获",
+          framework: "总分总", duration: "15分钟",
+          goal: "训练自我梳理与结构化总结能力，把零散感受收拢。",
+          topic: "假设有人问你“这周过得怎么样”，不要只回答“还行/挺忙的”，用结构化方式回答 1 分钟。",
+          example: "结构参考：一句定调（充实/有起伏）+ 1件做成的小事 + 1个新发现或调整。",
+          steps: [
+            "用总分总提纲，选出本周最有代表性的 2–3 个瞬间。",
+            "录音 1 分钟，要求自己不看表、不停顿超过 3 秒。",
+            "回听时重点听自己结尾是不是习惯性用“嗯，差不多就这样吧”草草结束。"
+          ],
+          checks: [
+            "回答内容比“还行吧”信息量丰富得多",
+            "按时间或主题分出了清晰的层次",
+            "结尾句干脆有力，没有“差不多就这样”",
+            "录音回听时语速平稳"
+          ]
+        },
+        {
+          day: 7, week: 1, title: "第 1 周综合通关：随机观点 1 分钟",
+          framework: "PREP", duration: "20分钟",
+          goal: "检验第 1 周成果：脱离熟悉话题，看自己能否迅速套用 PREP 框架。",
+          topic: "使用左侧“随机抽题器”选择【观点表达 (PREP)】抽取 2 道陌生题目，每题仅构思 15 秒后开讲 1 分钟。",
+          example: "哪怕一开始没想好完美理由，也要先说出第一句结论，边说边用框架托住自己。",
+          steps: [
+            "先抽第 1 题，只给自己 15 秒默想关键词，然后立刻按计时器讲 1 分钟。",
+            "听完第 1 题录音，找出最大的问题（比如开头绕弯或例子太虚）。",
+            "再抽第 2 题做一次修正版输出，对比两次的流畅度。"
+          ],
+          checks: [
+            "仅用 15 秒准备就敢开口说完 1 分钟",
+            "没有因为紧张而忘记“先说结论”",
+            "第 2 次输出明显比第 1 次更有条理",
+            "记录了第 1 周的最大收获到笔记中"
+          ]
+        },
+
+        // Week 2: Days 8-14
+        {
+          day: 8, week: 2, title: "30 秒电梯法则：把一件事说极简",
+          framework: "费曼压缩", duration: "15分钟",
+          goal: "大幅压缩废话，体会“30 秒也能把核心信息传达到位”。",
+          topic: "选一篇你今天看过的资讯或长文章（500字以上），用 30 秒讲给完全没看过的人听。",
+          example: "公式：这篇文章讲了【谁/什么问题】，核心发现/结论是【……】，对我们的启发是【……】。",
+          steps: [
+            "读完材料后，在纸上划掉所有次要细节，只留 3 个词。",
+            "将计时器切到【30 秒 电梯版】，倒计时结束前必须说完结尾。",
+            "如果超时了，删掉形容词和背景铺垫再说一遍，直到 30 秒内刚好说完。"
+          ],
+          checks: [
+            "严格在 30 秒内完成了全部表达",
+            "对方能听懂“文章核心讲了什么”",
+            "删掉了多余的背景和日期/无关人名",
+            "语速没有为了赶时间而变得像念经"
+          ]
+        },
+        {
+          day: 9, week: 2, title: "费曼转述：向外行解释一个专业词",
+          framework: "费曼压缩", duration: "15分钟",
+          goal: "摆脱专业黑话和“术语依赖”，学会用比喻降低听众理解门槛。",
+          topic: "选一个你所在行业或兴趣圈的专有名词（如复利、算法推荐、内耗、冷启动、构图黄金分割），讲给家里长辈或小朋友听懂。",
+          example: "比如解释“算法推荐”：就像一个记性很好的餐厅服务员，看你连续点过三次辣菜，下次直接把辣菜菜单翻到第一页给你看。",
+          steps: [
+            "先检查提纲：全程禁止出现第二个生僻术语。",
+            "一定要设计 1 个生活中的常见比喻（买菜、做饭、坐公交、整理房间等）。",
+            "用 1 分钟说出来，自我检验“一个 12 岁孩子能听懂吗？”。"
+          ],
+          checks: [
+            "没有堆砌生僻术语来“凑字数”",
+            "使用了至少 1 个贴切的生活比喻",
+            "句式简短，每句话不超过 20 个字",
+            "解释完后说清了它“有什么用/影响”"
+          ]
+        },
+        {
+          day: 10, week: 2, title: "精准动词训练：告别“搞定/弄一下”",
+          framework: "总分总", duration: "15分钟",
+          goal: "替换掉“弄、搞、东西、非常、挺好的”这类万金油词汇，让表达瞬间变专业。",
+          topic: "描述你最近完成的一项具体任务或家务改造过程（如整理桌面、规划一次出行、完成一份表格）。",
+          example: "把“我把资料弄好了”换成“我筛选了 20 份参考资料，合并了重复数据，并按优先级排了序”。",
+          steps: [
+            "在提纲里提前写下 4 个精准动词（如：筛选、拆分、核对、归档、对比）。",
+            "计时 1 分钟口述过程，强迫自己用具体动词代替“弄、搞、处理”。",
+            "回听时抓出所有“非常、特别、挺好的”，想想能换成什么具体词。"
+          ],
+          checks: [
+            "全程几乎没有使用“弄、搞、东西”",
+            "用了至少 3 个精准动词描述动作",
+            "用具体数字或标准代替了“很好/很多”",
+            "听起来比平时的口语更干练"
+          ]
+        },
+        {
+          day: 11, week: 2, title: "一句话回答：练习“主谓宾”直给",
+          framework: "PREP", duration: "15分钟",
+          goal: "对抗“长定语绕口令”和“一句话说一半突然拐弯”的毛病。",
+          topic: "针对以下 3 个问题，每题只允许用“不超过 2 句短句”直接回答，然后各讲 20 秒补充：\n1. 你最近最关注的一个变化是什么？\n2. 买一件贵的东西时你最看重什么？\n3. 好朋友最重要的特质是什么？",
+          example: "“买贵东西我最看重耐用和售后。因为高频使用的物品，省心比便宜更重要。”",
+          steps: [
+            "连续回答 3 个问题，每个问题控制在 30 秒内。",
+            "刻意使用短句（主语+动词+宾语），说完一句停半秒，再说下一句。",
+            "回听检查有没有把 5 个分句全部用“然后、并且、而且”连成一句超长句。"
+          ],
+          checks: [
+            "每个问题都在 30 秒内干脆答完",
+            "句子明显变短，没有超长从句",
+            "停顿清晰，句与句之间有呼吸感",
+            "主干意思一眼就能被听众抓到"
+          ]
+        },
+        {
+          day: 12, week: 2, title: "新闻/视频复述：留主干去枝叶",
+          framework: "费曼压缩", duration: "15分钟",
+          goal: "训练听觉/阅读抓取重点的能力，复述时不丢失核心因果。",
+          topic: "找一段 3 分钟左右的新闻或科普短视频，看完后立刻关掉页面，用 1 分钟完整复述它的来龙去脉。",
+          example: "复述顺序：起因是什么 → 发生了什么关键转折 → 现在的结论或影响是什么。",
+          steps: [
+            "观看/阅读时不要做笔记，强迫大脑自己记逻辑主干。",
+            "关掉材料后用 10 秒理出 3 个关键词，开始 1 分钟复述。",
+            "复述完打开原文核对：关键事实有没有讲偏？"
+          ],
+          checks: [
+            "没有逐字背诵原文，而是用自己的话转述",
+            "因果逻辑完整，没有漏掉核心前提",
+            "时长控制在 45–60 秒之间",
+            "核对原文后事实准确无误"
+          ]
+        },
+        {
+          day: 13, week: 2, title: "去口头禅专项日：停顿 1 秒的力量",
+          framework: "PREP", duration: "15分钟",
+          goal: "专门攻克“嗯、呃、然后、就是、怎么说呢”等填充词。",
+          topic: "聊一个你很有表达欲的话题（例如：你理想中的周末、一个难忘的城市），但给自己设一条规则：一想卡壳就闭嘴停顿 1 秒，绝不出声垫音。",
+          example: "“我觉得成都最吸引我的……（停顿1秒）……是那种不紧不慢的生活节奏。”",
+          steps: [
+            "打开 1 分钟计时器，把注意力 50% 放在“嘴唇合上停顿”上，宁可沉默也不要说“嗯……就是……”。",
+            "讲完立刻回听，使用下方【口头禅计数器】精准计数。",
+            "如果超过 3 次，立刻重录第二遍，挑战控制在 1 次以内。"
+          ],
+          checks: [
+            "刻意用沉默停顿代替了“嗯/那个”",
+            "口头禅总次数控制在了 2 次以内",
+            "重录第二遍时明显更加从容",
+            "感受到了“停顿反而让人显得更稳重”"
+          ]
+        },
+        {
+          day: 14, week: 2, title: "第 2 周综合通关：30 秒 + 90 秒双版本",
+          framework: "费曼压缩", duration: "20分钟",
+          goal: "检验伸缩表达能力：同一件事既能极简说清，也能展开讲透。",
+          topic: "选一个你最熟悉的工作项目、专业技能或个人爱好，分别做一次“30秒极简版”和一次“90秒详细版”介绍。",
+          example: "就像给老板看的一句话摘要 vs 给新同事讲的完整背景，重点练习对篇幅的主动掌控。",
+          steps: [
+            "先用 30 秒倒计时完成极简版（只留结论与价值）。",
+            "再调到 90 秒（或 2 分钟）补充细节、原因和具体案例。",
+            "对比两段录音：长版本是不是只是废话变多，还是真的信息更丰富？"
+          ],
+          checks: [
+            "30 秒版完整利落，没有讲半截被截断",
+            "90 秒版不是重复车轱辘话，而是增加了案例和层次",
+            "语言整体比第 1 周更精炼准确",
+            "写下第 2 周的复盘总结"
+          ]
+        },
+
+        // Week 3: Days 15-21
+        {
+          day: 15, week: 3, title: "STAR 故事入门：一次解决问题的经历",
+          framework: "STAR", duration: "15分钟",
+          goal: "学会用结构化故事展现自己的行动力，告别“流水账式叙事”。",
+          topic: "讲一次你遇到突发小麻烦并最终解决它的经历（工作卡点、旅行误机、家电故障等皆可）。",
+          example: "比例建议：S+T 占 25%（快进交代背景），A 占 50%（你具体怎么排查和行动），R 占 25%（结果与收获）。",
+          steps: [
+            "按 STAR 四格填好关键词，注意把最精彩的部分留给 A（行动）。",
+            "用 2 分钟计时讲述，让故事听起来有“遇到问题 → 采取行动 → 圆满解决”的起伏。",
+            "回听检查：是不是前 1 分钟全在铺垫背景（S），最后 10 秒草草说完结果？"
+          ],
+          checks: [
+            "背景（S）和任务（T）没有过度冗长",
+            "清晰说出了自己采取了哪 2–3 个具体动作（A）",
+            "给出了明确的结果和反思（R）",
+            "故事听起来有头有尾、有逻辑推力"
+          ]
+        },
+        {
+          day: 16, week: 3, title: "画面感训练：用五感描述一个场景",
+          framework: "总分总", duration: "15分钟",
+          goal: "让表达从“干瘪的形容词”变成“有画面、有声音、有温度的描述”。",
+          topic: "描述一个你印象深刻的场景（夏夜的大排档、暴雨中的车站、清晨的菜市场或山顶的日出）。",
+          example: "不要只说“很热闹很开心”；改成“炭火把铁板烤得滋滋作响，旁边桌的大叔光着膀子碰杯，风里都是孜然和海盐的味道”。",
+          steps: [
+            "在提纲里至少准备 3 个感官要素：视觉（颜色/动作）、听觉（声音）、嗅觉/触觉。",
+            "用 1 分钟慢慢讲，刻意放慢语速，像给听众放一段小短片。",
+            "回听检查：闭上眼睛听这段录音，脑海里能浮现画面吗？"
+          ],
+          checks: [
+            "调动了至少 2 种以上的感官描写",
+            "用具体动作和细节替代了“很美/很热闹”",
+            "语速比平时略慢，留出了想象空间",
+            "开头和结尾有完整的氛围收束"
+          ]
+        },
+        {
+          day: 17, week: 3, title: "讲好一次“踩坑”或失败经验",
+          framework: "STAR", duration: "15分钟",
+          goal: "练习高情商、有洞察力的自我复盘，把教训讲成个人成长价值。",
+          topic: "分享一次你做错决定、搞砸一件事或走了弯路的经历，以及它后来如何改变了你。",
+          example: "重点不是自责抱怨，而是真诚还原当时为什么误判（S/T），后来怎么补救（A），定下了什么新原则（R）。",
+          steps: [
+            "在 STAR 的 R（结果）部分，提炼出一句能帮到别人的“避坑经验”。",
+            "计时 2 分钟讲述，语气保持坦诚、客观，不推卸责任也不过度贬低自己。",
+            "检查结尾是否落在了正向的成长或方法论上。"
+          ],
+          checks: [
+            "坦诚客观，没有抱怨他人或找借口",
+            "说清了“当时为什么会踩坑”的思考过程",
+            "提炼出了 1 条可复用的经验原则",
+            "听众能感受到你的真诚与反思力"
+          ]
+        },
+        {
+          day: 18, week: 3, title: "情绪与共情：转述他人感受再给建议",
+          framework: "SCQA", duration: "15分钟",
+          goal: "练习“先接住情绪，再解决事情”，让别人愿意听你接下来的建议。",
+          topic: "假设好友向你吐槽“最近工作太累想裸辞但又不敢”，你会如何用 1 分钟回应并给出建议？",
+          example: "结构：先共情确认对方的消耗感（S/C）→ 帮他拆解真正纠结的问题（Q）→ 给一个低成本试探方案（A）。",
+          steps: [
+            "前 20 秒绝对不能直接“讲道理/教人做事”，先复述对方的感受表示理解。",
+            "后 40 秒用温和的提议句式（“你要不要试试…”“我有个小想法…”）给出方案。",
+            "回听自己的语气，有没有显得像“高高在上的说教”？"
+          ],
+          checks: [
+            "前 20 秒做到了先共情而非急着给建议",
+            "准确点出了对方真正担心的核心冲突",
+            "建议具体可执行（而非空话“加油/别想太多”）",
+            "语气温暖、站在对方同一边"
+          ]
+        },
+        {
+          day: 19, week: 3, title: "人物速写：夸人或介绍一个朋友",
+          framework: "PREP", duration: "15分钟",
+          goal: "告别“他人很好、很优秀”的泛泛之谈，学会用“标签+小事”让人物立起来。",
+          topic: "向新朋友介绍你身边一位很有特点的人（朋友、同事、家人），或者真诚地夸奖一位合作过的伙伴。",
+          example: "公式：一句话性格标签 + 一件别人想不到的小事细节 + 他给周围人带来的影响。",
+          steps: [
+            "想一个有记忆点的核心标签（如“极其靠谱的细节控”“永远有 B 计划的人”）。",
+            "配一件哪怕只有 30 秒就能讲完的小事来证明这个标签。",
+            "计时 1 分钟完成讲述，检查有没有让人觉得“真想认识这个人”。"
+          ],
+          checks: [
+            "给出了一句鲜明的人物标签",
+            "用一件真实小事而不是形容词来夸人",
+            "细节真实可信，不显得客套假大空",
+            "结构完整，节奏轻快"
+          ]
+        },
+        {
+          day: 20, week: 3, title: "抑扬顿挫与重音：同一句话换种读法",
+          framework: "总分总", duration: "15分钟",
+          goal: "解决声音平淡、像机器人念稿的问题，用重音和停顿把重点“推”出来。",
+          topic: "选一段 150 字左右你前几天写过的提纲或文章，分别用“平铺直叙”和“有重音、有停顿”的方式朗读并扩展到 1 分钟。",
+          example: "重读关键词（数字、转折词、核心动词），并在核心结论前故意停顿半秒，提醒听众“注意听”。",
+          steps: [
+            "在脑中或纸上圈出每句话最想强调的 1–2 个关键词。",
+            "第 1 遍正常说；第 2 遍刻意放大重音、在“但是/最重要的是”后面停顿 0.8 秒。",
+            "对比两段录音，感受声音的感染力和抓耳程度。"
+          ],
+          checks: [
+            "声音有高低起伏，不再一个调子到底",
+            "转折词与核心结论前有明显的强调停顿",
+            "吐字饱满，句子末尾没有越说声音越小（吞音）",
+            "听起来更有自信和说服力"
+          ]
+        },
+        {
+          day: 21, week: 3, title: "第 3 周综合通关：讲述你的“高光小事”",
+          framework: "STAR", duration: "20分钟",
+          goal: "把 STAR 结构、细节画面感和声音抑扬顿挫融合成一次完整的 2 分钟故事。",
+          topic: "使用左侧随机抽题器选择【个人故事 (STAR)】抽取一题，或讲述一件让你至今觉得挺自豪的小事。",
+          example: "目标：让一个陌生人听完这 2 分钟后，不仅听懂了事情经过，还能记住你的亮点。",
+          steps: [
+            "花 2 分钟列出 STAR 关键词，并标注 1 处感官细节 + 1 处声音重音。",
+            "调至【2 分钟 展开】计时，完整讲述并录音。",
+            "回听打分，把精彩之处和下次可优化点写进复盘笔记。"
+          ],
+          checks: [
+            "2 分钟内完整讲完了故事，节奏分配合理",
+            "有具体的画面细节和动作描写",
+            "结尾自然升华到了收获或个人特质",
+            "语调有起伏，几乎无多余口头禅"
+          ]
+        },
+
+        // Week 4: Days 22-28
+        {
+          day: 22, week: 4, title: "SCQA 提案练习：如何推动一个改变",
+          framework: "SCQA", duration: "15分钟",
+          goal: "掌握职场与团队沟通中最强的“说服提案公式”，让对方听完愿意点头。",
+          topic: "模拟向团队或家人提出一个新建议（如“改用新的每周沟通方式”“周末家庭分工调整”“优化某个常用工作流程”）。",
+          example: "按 S（共同现状）→ C（痛点代价）→ Q（如何解决）→ A（具体低成本方案）推进，最后加上一句“你觉得这样试一周怎么样？”。",
+          steps: [
+            "写下 SCQA 提纲，特别注意 C（痛点）要讲到对方也在乎的利益，而不只是你嫌麻烦。",
+            "用 90 秒–2 分钟模拟开口提案，结尾带上一个开放式推进问题。",
+            "回听：如果你是听众，你会同意试一试吗？"
+          ],
+          checks: [
+            "开头从双方共识切入，没有一上来就指责现状",
+            "痛点（C）具体有说服力",
+            "方案（A）清晰可行，降低了对方拒绝成本",
+            "结尾发出了明确的下一步行动邀请"
+          ]
+        },
+        {
+          day: 23, week: 4, title: "双视角思辨：同一件事正反各讲 1 分钟",
+          framework: "正反合", duration: "15分钟",
+          goal: "打破单一思维惯性，在遇到不同意见时能迅速接住并全面分析。",
+          topic: "使用抽题器选【正反双视角思辨】或围绕“AI 工具普及对普通人是利大于弊还是弊大于利”，正方讲 1 分钟，反方讲 1 分钟，最后 30 秒总结立场。",
+          example: "正方聚焦提效与降低门槛；反方聚焦思考退化与信息过载；合：工具本身无错，关键在于把 AI 当副驾驶而不是自动驾驶。",
+          steps: [
+            "先设 1 分钟纯讲正方，期间不能反驳自己。",
+            "重置 1 分钟纯讲反方，真诚替另一边找最强论据。",
+            "最后用 30 秒给出“正反合”的最终立场。"
+          ],
+          checks: [
+            "正反两方都给出了站得住脚的理由",
+            "没有偷换概念或情绪化抬杠",
+            "最后 30 秒给出了明确而有边界的个人立场",
+            "切换视角时思路反应速度明显变快"
+          ]
+        },
+        {
+          day: 24, week: 4, title: "应对追问与质疑：先接纳再澄清",
+          framework: "PREP", duration: "15分钟",
+          goal: "练习在被质疑、被打断或遇到尖锐提问时稳住情绪，不慌不乱。",
+          topic: "假设你刚分享完一个观点，对方突然反驳：“我觉得你这想法太理想化了，现实中根本落不了地。”你会如何用 45 秒回应？",
+          example: "高情商三步：① 肯定合理性（“你担心的落地成本确实很关键”）→ ② 补充限定条件（“所以我建议先从小范围试点”）→ ③ 拉回核心目标（“这样风险可控也能看到效果”）。",
+          steps: [
+            "练熟“缓冲话术”：谢谢指出 / 这个担心很实际 / 我补充说明一点。",
+            "设置 1 分钟计时，模拟先深呼吸 1 秒，再稳稳说出三步回应。",
+            "注意不要反唇相讥或急着提高音量。"
+          ],
+          checks: [
+            "开口第一句先接住了对方的合理担忧",
+            "没有产生对抗情绪或急躁语速",
+            "补充了具体的边界条件或解决细节",
+            "回应后把对话重新拉回了建设性方向"
+          ]
+        },
+        {
+          day: 25, week: 4, title: "30 秒高光自我介绍（日常版 & 正式版）",
+          framework: "总分总", duration: "15分钟",
+          goal: "打造两个随时能拿来即用的“个人名片”，告别只会报姓名和职业。",
+          topic: "分别准备两个 45 秒自我介绍：\n1. 正式场合版（面试/新团队：我是谁 + 擅长解决什么问题 + 代表成果/期待）\n2. 轻松社交版（聚会/活动：职业标签 + 一个有趣的生活爱好 + 最近在琢磨的事）",
+          example: "社交版示例：“大家好我是小林，平时做产品设计，下班后是个重度羽毛球爱好者，最近正在挑战连续 28 天表达力打卡，很高兴认识大家！”",
+          steps: [
+            "先在提纲写出两个版本的 4 个关键词。",
+            "用 1 分钟计时分别录制一次，确保说起来自然像聊天而不是背简历。",
+            "留下一个能方便别人接话的“社交钩子”（爱好或近况）。"
+          ],
+          checks: [
+            "正式版突出了价值与亮点，不流水账",
+            "社交版自然亲切，留出了别人可以接话的话题钩子",
+            "两个版本都不超过 45 秒",
+            "背下来内化成你自己的固定肌肉记忆"
+          ]
+        },
+        {
+          day: 26, week: 4, title: "即兴接话练习：从物品联想到人生/工作",
+          framework: "PREP", duration: "15分钟",
+          goal: "训练极致的即兴联想能力，哪怕临场完全没准备也能顺畅讲出有意思的话。",
+          topic: "使用抽题器选【身边物品 60 秒即兴】连抽 2 样物品，每样只看 5 秒，立刻在 1 分钟内讲出它的特点并升华到一个生活或工作启发。",
+          example: "比如抽到“保温杯”：保温杯看似普通，但它提醒我们保持恒温比一时沸腾更重要（P），就像长期主义（R/E）……",
+          steps: [
+            "抽到物品后，5 秒内找一个物理特征（如：透明、有刻度、可折叠、需要充电）。",
+            "把这个特征映射到人的状态或做事方法上，用 PREP 撑满 1 分钟。",
+            "不要怕讲得不够深刻，重点是不断链、敢说完。"
+          ],
+          checks: [
+            "构思不超过 10 秒就开始稳定输出",
+            "成功从具体物品特征联想到一个抽象道理",
+            "全程保持了清晰的表达框架",
+            "面对陌生题目时紧张感明显下降"
+          ]
+        },
+        {
+          day: 27, week: 4, title: "综合实战模拟：2 分钟完整小演讲",
+          framework: "SCQA", duration: "20分钟",
+          goal: "将前 3 周学到的结构、精简度、故事感与声音控制全部打通，完成一次完整输出。",
+          topic: "自选一个你最想向朋友或同事安利的主题（一个效率方法、一次深度思考、或一段成长故事），做一次完整 2 分钟主题分享。",
+          example: "结构建议：SCQA 或故事开场（30秒）→ 2 个核心观点与具体案例（60秒）→ 行动建议与金句收尾（30秒）。",
+          steps: [
+            "花 3 分钟搭建起承转合的 4 个关键词提纲。",
+            "计时【2 分钟 深度】，最好站起来看着镜子或镜头讲一遍，加上自然手势。",
+            "回听完整录音，把今天当成一次正式小型分享来打分。"
+          ],
+          checks: [
+            "开场 15 秒内抓住了注意力",
+            "既有逻辑骨架又有故事血肉",
+            "时间控制精准（1分45秒 – 2分10秒之间）",
+            "仪态/声音自信舒展，几乎无口头禅"
+          ]
+        },
+        {
+          day: 28, week: 4, title: "28 天毕业复盘：听听第 1 天与今天的自己",
+          framework: "STAR", duration: "20分钟",
+          goal: "完成阶段闭环，确认自己建立起来的长期表达习惯，并规划下一阶段方向。",
+          topic: "用 2 分钟总结这 28 天的表达力训练历程：最初的痛点是什么、坚持下来做了什么改变、未来打算如何保持。",
+          example: "如果你第 1 天留了录音，今天再听一遍第 1 天的自己，和今天这段 2 分钟对比一下！",
+          steps: [
+            "用 STAR 梳理你这 28 天的变化过程，写下关键词。",
+            "计时 2 分钟录制毕业感言，同时翻看过去 4 周的复盘笔记。",
+            "在笔记中定一个“未来低维护习惯”（比如每周只用抽题器练 2 次）。"
+          ],
+          checks: [
+            "完成了一次清晰、坦诚、有条理的自我复盘",
+            "明确说出了自己进步最大的 2 个地方",
+            "确定了之后长期保持表达手感的轻习惯",
+            "导出一次 JSON 进度备份留作纪念"
+          ]
+        }
+      ];
+
+      const RANDOM_PROMPTS = {
+        prep: [
+          { text: "为什么我认为每个成年人都应该培养一个与赚钱无关的爱好？", framework: "PREP", hint: "观点 + 心理调节理由 + 个人或朋友案例 + 重申" },
+          { text: "独处和社交，现阶段的你更偏爱哪一个？为什么？", framework: "PREP", hint: "先给出明确倾向，再用具体场景说明原因" },
+          { text: "如果必须卸载手机里 80% 的 App，你最不能舍弃哪两个？", framework: "总分总", hint: "先总说筛选标准（效率/连接），再分点说明" },
+          { text: "好记性真的不如烂笔头吗？聊聊你记笔记的真实体验。", framework: "PREP", hint: "结合一次没记笔记结果吃亏/受益的小例子" },
+          { text: "租房/居住环境对人的幸福感影响到底有多大？", framework: "PREP", hint: "用一个具体的居住小改动作为案例（E）" },
+          { text: "你认为“准时”和“靠谱”之间有什么关系？", framework: "PREP", hint: "把抽象品质落到具体承诺和等待成本上" },
+          { text: "学习一项新技能时，你觉得最难跨过去的是哪一关？", framework: "PREP", hint: "比如起步完美主义、或第 2 周的枯燥期" },
+          { text: "为什么很多道理我们都懂，却还是很难做到？", framework: "总分总", hint: "用 2–3 个原因拆解（反馈太慢/环境阻力/目标太大）" }
+        ],
+        star: [
+          { text: "讲一次你在时间特别紧的情况下，依然把事情稳妥完成的小经历。", framework: "STAR", hint: "重点讲清当时你如何取舍优先级（A）" },
+          { text: "分享一件你曾经很抗拒、但做完后发现“真香”的事。", framework: "STAR", hint: "写出前后的心理反差和具体转折点" },
+          { text: "你收到过最开心、或者最受用的一次夸奖/反馈是什么？", framework: "STAR", hint: "还原当时的场景和对方说的具体那句话" },
+          { text: "讲一个你在陌生环境里主动开口破冰、并收获好结果的故事。", framework: "STAR", hint: "S/T 简短，重点描述当时怎么开口第一句" },
+          { text: "分享一次你发现自己某个老习惯不对，于是下决心改掉它的过程。", framework: "STAR", hint: "重点说明是什么事件触发了你的改变" },
+          { text: "讲一次朋友或同事帮了你大忙、让你至今记得细节的经历。", framework: "STAR", hint: "加入 1–2 个具体动作细节，让感谢更有温度" }
+        ],
+        scqa: [
+          { text: "向父母/家人建议：今年春节换一种更轻松的过节方式（如出门短途旅行）。", framework: "SCQA", hint: "先肯定团聚初衷（S），点出往年太累（C），提出轻松方案（A）" },
+          { text: "向团队同事建议：把每天冗长的群里文字沟通，改成每周两次 15 分钟集中对齐。", framework: "SCQA", hint: "突出这样做能为所有人省时间" },
+          { text: "向朋友安利：一起坚持一项每周 1 次的健康运动（如夜跑/羽毛球）。", framework: "SCQA", hint: "降低对方心理门槛，强调“只约 30 分钟、不求强度”" },
+          { text: "发现一个共同项目推进卡住了，你打算怎么向负责人汇报问题并提方案？", framework: "SCQA", hint: "不要只抛问题（C），一定要带着 A（备选方案）去汇报" },
+          { text: "家里客厅总是堆满杂物，怎么跟同住人沟通制定一个收纳规则？", framework: "SCQA", hint: "避免指责，聚焦“找东西方便”这一共同利益" }
+        ],
+        object: [
+          { text: "身边物品即兴：【钥匙 / 门禁卡】——聊聊它和“边界感”或“安全感”的关系。", framework: "PREP", hint: "5 秒找特征（专属匹配、开启权限），快速切入主题" },
+          { text: "身边物品即兴：【水杯 / 保温杯】——由它联想到的生活哲学或工作状态。", framework: "PREP", hint: "比如容量有限需要定期倒空、保温需要盖紧盖子" },
+          { text: "身边物品即兴：【充电线 / 充电宝】——人在什么时候也需要“快充”？", framework: "PREP", hint: "说说你自己的“低电量信号”和“回血方式”" },
+          { text: "身边物品即兴：【便利贴 / 备忘录】——小载体为什么能解决大焦虑？", framework: "PREP", hint: "把脑子里的事清空到纸上，立刻减轻内存占用" },
+          { text: "身边物品即兴：【雨伞】——谈谈我们生活中需要的“预防意识（Plan B）”。", framework: "PREP", hint: "晴天带伞有点沉，但下雨时能救命" },
+          { text: "身边物品即兴：【耳机】——现代人为什么越来越依赖副耳机里的独立世界？", framework: "PREP", hint: "聊聊专注切换与个人空间" },
+          { text: "身边物品即兴：【闹钟】——自律是靠强制提醒，还是靠内驱力？", framework: "PREP", hint: "先下结论，再举一个具体作息例子" }
+        ],
+        debate: [
+          { text: "“内向者天生不擅长表达”这句话你同意吗？请尝试正反各分析 30 秒再给结论。", framework: "正反合", hint: "区分“爱不爱闲聊”和“能不能把事讲清楚”" },
+          { text: "做事情应该“先准备到 90 分再开始”，还是“先做出 60 分的草稿再边改边做”？", framework: "正反合", hint: "结合不同任务的风险高低给出条件化立场" },
+          { text: "朋友圈/社交媒体该不该“三天可见”？从自我保护与人际连接两个角度聊聊。", framework: "正反合", hint: "先理解双方心理需求，再说自己的选择" },
+          { text: "职场中“能干好活”和“能讲明白自己干了什么”，哪个更容易被低估？", framework: "正反合", hint: "干得好是基础，但讲得明白是让价值被看见的放大器" },
+          { text: "碎片化阅读/短视频学习，到底是拓宽了视野还是降低了深度思考能力？", framework: "正反合", hint: "关键在于它是你的“引子”还是你的“全部”" }
+        ]
+      };
+
+      // Default persisted state
+      function createDefaultState() {
+        return {
+          selectedDay: 1,
+          selectedWeek: 1,
+          days: {}
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return createDefaultState();
+          return {
+            selectedDay: Number(parsed.selectedDay) || 1,
+            selectedWeek: Number(parsed.selectedWeek) || 1,
+            days: parsed.days && typeof parsed.days === "object" ? parsed.days : {}
+          };
+        } catch (err) {
+          return createDefaultState();
+        }
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors gracefully
+        }
+      }
+
+      function getDayRecord(dayNum) {
+        const key = String(dayNum);
+        if (!state.days[key]) {
+          state.days[key] = {
+            completed: false,
+            checks: [false, false, false, false],
+            fillerCount: 0,
+            notes: "",
+            rating: 0,
+            outline: ["", "", "", ""]
+          };
+        }
+        const rec = state.days[key];
+        if (!Array.isArray(rec.checks) || rec.checks.length !== 4) {
+          rec.checks = [false, false, false, false];
+        }
+        if (!Array.isArray(rec.outline) || rec.outline.length !== 4) {
+          rec.outline = ["", "", "", ""];
+        }
+        return rec;
+      }
+
+      // DOM elements
+      const el = {
+        statCompleted: document.getElementById("statCompleted"),
+        progressFill: document.getElementById("progressFill"),
+        statStreak: document.getElementById("statStreak"),
+        statNextHint: document.getElementById("statNextHint"),
+        statPhase: document.getElementById("statPhase"),
+        statPhaseSub: document.getElementById("statPhaseSub"),
+        statNotes: document.getElementById("statNotes"),
+        overviewPanel: document.getElementById("overviewPanel"),
+        overviewGrid: document.getElementById("overviewGrid"),
+        weekTabs: document.getElementById("weekTabs"),
+        weekPanelTitle: document.getElementById("weekPanelTitle"),
+        weekProgressBadge: document.getElementById("weekProgressBadge"),
+        weekDesc: document.getElementById("weekDesc"),
+        dayList: document.getElementById("dayList"),
+        studioDayBadge: document.getElementById("studioDayBadge"),
+        studioFrameworkBadge: document.getElementById("studioFrameworkBadge"),
+        studioDurationBadge: document.getElementById("studioDurationBadge"),
+        studioTitle: document.getElementById("studioTitle"),
+        studioGoal: document.getElementById("studioGoal"),
+        studioTopic: document.getElementById("studioTopic"),
+        studioExample: document.getElementById("studioExample"),
+        studioSteps: document.getElementById("studioSteps"),
+        outlineGrid: document.getElementById("outlineGrid"),
+        studioChecklist: document.getElementById("studioChecklist"),
+        checkCountBadge: document.getElementById("checkCountBadge"),
+        fillerCount: document.getElementById("fillerCount"),
+        studioNotes: document.getElementById("studioNotes"),
+        noteSaveStatus: document.getElementById("noteSaveStatus"),
+        ratingStars: document.getElementById("ratingStars"),
+        studioStatusHint: document.getElementById("studioStatusHint"),
+        btnCompleteDay: document.getElementById("btnCompleteDay"),
+        btnPrevDay: document.getElementById("btnPrevDay"),
+        btnNextDay: document.getElementById("btnNextDay"),
+        timerDisplay: document.getElementById("timerDisplay"),
+        timerPresets: document.getElementById("timerPresets"),
+        btnTimerToggle: document.getElementById("btnTimerToggle"),
+        btnTimerReset: document.getElementById("btnTimerReset"),
+        promptCategory: document.getElementById("promptCategory"),
+        randomPromptText: document.getElementById("randomPromptText"),
+        randomPromptHint: document.getElementById("randomPromptHint"),
+        toast: document.getElementById("toast")
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.remove("show");
+        }, 2300);
+      }
+
+      // Timer logic
+      let timerTotalSeconds = 60;
+      let timerRemaining = 60;
+      let timerInterval = null;
+
+      function formatSeconds(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+      }
+
+      function playChime() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.18);
+          gain.gain.setValueAtTime(0.12, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.6);
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      function renderTimer() {
+        el.timerDisplay.textContent = formatSeconds(timerRemaining);
+        el.timerDisplay.classList.toggle("running", timerInterval !== null && timerRemaining > 0);
+        el.timerDisplay.classList.toggle("done", timerRemaining === 0);
+        el.btnTimerToggle.textContent = timerInterval ? "暂停" : (timerRemaining === 0 ? "重新开始" : "开始计时");
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        renderTimer();
+      }
+
+      function setTimerPreset(seconds) {
+        stopTimer();
+        timerTotalSeconds = seconds;
+        timerRemaining = seconds;
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+          btn.classList.toggle("active", Number(btn.dataset.sec) === seconds);
+        });
+        renderTimer();
+      }
+
+      function toggleTimer() {
+        if (timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (timerRemaining <= 0) {
+          timerRemaining = timerTotalSeconds;
+        }
+        timerInterval = setInterval(() => {
+          timerRemaining -= 1;
+          if (timerRemaining <= 0) {
+            timerRemaining = 0;
+            stopTimer();
+            playChime();
+            showToast("⏰ 时间到！建议回听一遍录音并做自检");
+          } else {
+            renderTimer();
+          }
+        }, 1000);
+        renderTimer();
+      }
+
+      // Rendering Stats
+      function renderStats() {
+        let completedCount = 0;
+        let notesCount = 0;
+        let firstIncomplete = null;
+
+        for (let i = 1; i <= 28; i++) {
+          const rec = state.days[String(i)];
+          if (rec && rec.completed) {
+            completedCount++;
+          } else if (firstIncomplete === null) {
+            firstIncomplete = i;
+          }
+          if (rec && rec.notes && rec.notes.trim().length > 0) {
+            notesCount++;
+          }
+        }
+
+        // Streak: consecutive completed days starting from Day 1 or longest active tail from first incomplete
+        let streak = 0;
+        if (firstIncomplete === null) {
+          streak = 28;
+        } else {
+          // Count consecutive completed days up to the latest completed day
+          let cur = 0;
+          let maxRun = 0;
+          for (let i = 1; i <= 28; i++) {
+            const rec = state.days[String(i)];
+            if (rec && rec.completed) {
+              cur++;
+              if (cur > maxRun) maxRun = cur;
+            } else {
+              cur = 0;
+            }
+          }
+          streak = maxRun;
+        }
+
+        const pct = Math.round((completedCount / 28) * 100);
+        el.statCompleted.textContent = `${completedCount} / 28`;
+        el.progressFill.style.width = `${pct}%`;
+        el.statStreak.textContent = `${streak} 天`;
+        el.statNextHint.textContent = firstIncomplete
+          ? `下一待练：Day ${String(firstIncomplete).padStart(2, "0")}`
+          : "🎉 28 天计划已全部通关！";
+        el.statNotes.textContent = `${notesCount} 篇`;
+
+        const currentDayObj = DAYS[state.selectedDay - 1];
+        const currentWeekObj = WEEKS[currentDayObj.week - 1];
+        el.statPhase.textContent = currentWeekObj.shortTitle;
+        el.statPhaseSub.textContent = currentWeekObj.desc.slice(0, 26) + "...";
+      }
+
+      function renderOverview() {
+        el.overviewGrid.innerHTML = "";
+        DAYS.forEach(d => {
+          const rec = state.days[String(d.day)];
+          const btn = document.createElement("button");
+          btn.className = "mini-day" +
+            (d.day === state.selectedDay ? " selected" : "") +
+            (rec && rec.completed ? " completed" : "");
+          btn.type = "button";
+          btn.addEventListener("click", () => selectDay(d.day));
+
+          const num = document.createElement("div");
+          num.className = "mini-day-num";
+          num.textContent = `D${String(d.day).padStart(2, "0")}` + (rec && rec.completed ? " ✓" : "");
+
+          const tag = document.createElement("div");
+          tag.className = "mini-day-tag";
+          tag.textContent = d.framework;
+
+          btn.appendChild(num);
+          btn.appendChild(tag);
+          el.overviewGrid.appendChild(btn);
+        });
+      }
+
+      function renderWeekTabs() {
+        el.weekTabs.innerHTML = "";
+        WEEKS.forEach(w => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "week-tab" + (w.id === state.selectedWeek ? " active" : "");
+          btn.textContent = w.shortTitle;
+          btn.addEventListener("click", () => {
+            state.selectedWeek = w.id;
+            // If current selected day is not in this week, switch to first day of that week
+            const curDayObj = DAYS[state.selectedDay - 1];
+            if (curDayObj.week !== w.id) {
+              const firstOfWeek = DAYS.find(d => d.week === w.id);
+              if (firstOfWeek) state.selectedDay = firstOfWeek.day;
+            }
+            saveState();
+            renderAll();
+          });
+          el.weekTabs.appendChild(btn);
+        });
+      }
+
+      function renderSidebarDays() {
+        const weekObj = WEEKS[state.selectedWeek - 1];
+        const weekDays = DAYS.filter(d => d.week === state.selectedWeek);
+        const weekDone = weekDays.filter(d => state.days[String(d.day)] && state.days[String(d.day)].completed).length;
+
+        el.weekPanelTitle.textContent = weekObj.shortTitle;
+        el.weekProgressBadge.textContent = `${weekDone}/7 已完成`;
+        el.weekDesc.textContent = weekObj.desc;
+        el.dayList.innerHTML = "";
+
+        weekDays.forEach(d => {
+          const rec = state.days[String(d.day)];
+          const isCompleted = Boolean(rec && rec.completed);
+          const item = document.createElement("button");
+          item.type = "button";
+          item.className = "day-item" +
+            (d.day === state.selectedDay ? " selected" : "") +
+            (isCompleted ? " completed" : "");
+          item.addEventListener("click", () => selectDay(d.day));
+
+          const left = document.createElement("div");
+          left.className = "day-item-left";
+
+          const meta = document.createElement("div");
+          meta.className = "day-item-meta";
+
+          const dayNum = document.createElement("span");
+          dayNum.className = "day-num";
+          dayNum.textContent = `Day ${String(d.day).padStart(2, "0")}`;
+
+          const fwTag = document.createElement("span");
+          fwTag.className = "tag-pill";
+          fwTag.textContent = d.framework;
+
+          meta.appendChild(dayNum);
+          meta.appendChild(fwTag);
+
+          const title = document.createElement("div");
+          title.className = "day-item-title";
+          title.textContent = d.title;
+
+          left.appendChild(meta);
+          left.appendChild(title);
+
+          const dot = document.createElement("span");
+          dot.className = "status-dot";
+          dot.textContent = "✓";
+
+          item.appendChild(left);
+          item.appendChild(dot);
+          el.dayList.appendChild(item);
+        });
+      }
+
+      function renderStudio() {
+        const d = DAYS[state.selectedDay - 1];
+        const rec = getDayRecord(d.day);
+        const fw = FRAMEWORKS[d.framework] || FRAMEWORKS.PREP;
+
+        el.studioDayBadge.textContent = `DAY ${String(d.day).padStart(2, "0")} · 第 ${d.week} 周`;
+        el.studioFrameworkBadge.textContent = `${d.framework} 框架 ⓘ`;
+        el.studioFrameworkBadge.dataset.fw = d.framework;
+        el.studioDurationBadge.textContent = `建议耗时 ${d.duration}`;
+        el.studioTitle.textContent = d.title;
+        el.studioGoal.textContent = `训练目标：${d.goal}`;
+
+        el.studioTopic.textContent = d.topic;
+        el.studioExample.textContent = d.example;
+
+        // Steps
+        el.studioSteps.innerHTML = "";
+        d.steps.forEach((stepText, idx) => {
+          const li = document.createElement("li");
+          const num = document.createElement("span");
+          num.className = "step-index";
+          num.textContent = String(idx + 1);
+          const span = document.createElement("span");
+          span.textContent = stepText;
+          li.appendChild(num);
+          li.appendChild(span);
+          el.studioSteps.appendChild(li);
+        });
+
+        // Outline scratchpad
+        el.outlineGrid.innerHTML = "";
+        fw.slots.forEach((slotLabel, idx) => {
+          const wrap = document.createElement("div");
+          wrap.className = "outline-field";
+          const label = document.createElement("label");
+          label.textContent = slotLabel;
+          const input = document.createElement("input");
+          input.type = "text";
+          input.placeholder = "填 2–5 个关键词...";
+          input.value = rec.outline[idx] || "";
+          input.addEventListener("input", (e) => {
+            rec.outline[idx] = e.target.value;
+            saveState();
+          });
+          wrap.appendChild(label);
+          wrap.appendChild(input);
+          el.outlineGrid.appendChild(wrap);
+        });
+
+        // Checklist
+        el.studioChecklist.innerHTML = "";
+        let checkedCount = 0;
+        d.checks.forEach((checkLabel, idx) => {
+          if (rec.checks[idx]) checkedCount++;
+          const label = document.createElement("label");
+          label.className = "check-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = Boolean(rec.checks[idx]);
+          cb.addEventListener("change", () => {
+            rec.checks[idx] = cb.checked;
+            saveState();
+            updateChecklistBadge(rec);
+          });
+          const text = document.createElement("span");
+          text.textContent = checkLabel;
+          label.appendChild(cb);
+          label.appendChild(text);
+          el.studioChecklist.appendChild(label);
+        });
+        updateChecklistBadge(rec);
+
+        // Filler counter
+        el.fillerCount.textContent = String(rec.fillerCount || 0);
+
+        // Notes
+        el.studioNotes.value = rec.notes || "";
+
+        // Rating stars
+        renderRatingStars(rec);
+
+        // Complete button & nav
+        el.btnPrevDay.disabled = d.day <= 1;
+        el.btnNextDay.disabled = d.day >= 28;
+        if (rec.completed) {
+          el.btnCompleteDay.textContent = "已完成今日打卡 ✓（点击取消）";
+          el.btnCompleteDay.classList.remove("btn-primary");
+          el.btnCompleteDay.classList.add("btn-outline");
+          el.studioStatusHint.textContent = "干得漂亮！今天已打卡完成，可以继续看下一天或再练一题。";
+        } else {
+          el.btnCompleteDay.textContent = "完成今日打卡 ✓";
+          el.btnCompleteDay.classList.add("btn-primary");
+          el.btnCompleteDay.classList.remove("btn-outline");
+          el.studioStatusHint.textContent = "提示：练习并简单复盘后，点击右侧按钮记录今天完成。";
+        }
+      }
+
+      function updateChecklistBadge(rec) {
+        const count = rec.checks.filter(Boolean).length;
+        el.checkCountBadge.textContent = `${count}/4`;
+      }
+
+      function renderRatingStars(rec) {
+        el.ratingStars.innerHTML = "";
+        const labels = ["1分 卡壳", "2分 略生涩", "3分 较顺畅", "4分 很清晰", "5分 游刃有余"];
+        for (let i = 1; i <= 5; i++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "star-btn" + (rec.rating === i ? " active" : "");
+          btn.textContent = labels[i - 1];
+          btn.addEventListener("click", () => {
+            rec.rating = rec.rating === i ? 0 : i;
+            saveState();
+            renderRatingStars(rec);
+          });
+          el.ratingStars.appendChild(btn);
+        }
+      }
+
+      function selectDay(dayNum) {
+        const clamped = Math.max(1, Math.min(28, dayNum));
+        state.selectedDay = clamped;
+        state.selectedWeek = DAYS[clamped - 1].week;
+        saveState();
+        renderAll();
+      }
+
+      function renderAll() {
+        renderStats();
+        renderOverview();
+        renderWeekTabs();
+        renderSidebarDays();
+        renderStudio();
+      }
+
+      // Framework modal population
+      function openFrameworkModal(highlightKey) {
+        const container = document.getElementById("frameworkCardsContainer");
+        container.innerHTML = "";
+        Object.keys(FRAMEWORKS).forEach(key => {
+          const fw = FRAMEWORKS[key];
+          const card = document.createElement("div");
+          card.className = "framework-card";
+          if (highlightKey && key === highlightKey) {
+            card.style.borderColor = "var(--primary)";
+            card.style.boxShadow = "0 0 0 1px var(--primary)";
+          }
+          const h4 = document.createElement("h4");
+          h4.textContent = `${fw.name}（适用：${fw.useFor}）`;
+          const p = document.createElement("p");
+          p.textContent = fw.desc;
+          const ex = document.createElement("div");
+          ex.className = "framework-example";
+          ex.textContent = "示范：" + fw.example;
+          card.appendChild(h4);
+          card.appendChild(p);
+          card.appendChild(ex);
+          container.appendChild(card);
+        });
+        document.getElementById("frameworkModal").classList.add("open");
+      }
+
+      // Random Prompt Generator
+      let lastPromptIndex = -1;
+      function drawRandomPrompt() {
+        const cat = el.promptCategory.value;
+        let pool = [];
+        if (cat === "all") {
+          Object.keys(RANDOM_PROMPTS).forEach(k => {
+            pool = pool.concat(RANDOM_PROMPTS[k]);
+          });
+        } else {
+          pool = RANDOM_PROMPTS[cat] || [];
+        }
+        if (pool.length === 0) return;
+
+        let idx = Math.floor(Math.random() * pool.length);
+        if (pool.length > 1 && idx === lastPromptIndex) {
+          idx = (idx + 1) % pool.length;
+        }
+        lastPromptIndex = idx;
+        const picked = pool[idx];
+        el.randomPromptText.textContent = picked.text;
+        el.randomPromptHint.textContent = `推荐框架：${picked.framework} · 提示：${picked.hint}`;
+      }
+
+      // Event Bindings
+      document.getElementById("btnToggleOverview").addEventListener("click", () => {
+        el.overviewPanel.classList.toggle("hidden");
+      });
+      document.getElementById("btnCloseOverview").addEventListener("click", () => {
+        el.overviewPanel.classList.add("hidden");
+      });
+      document.getElementById("btnOpenFrameworks").addEventListener("click", () => openFrameworkModal(null));
+      el.studioFrameworkBadge.addEventListener("click", () => {
+        openFrameworkModal(el.studioFrameworkBadge.dataset.fw);
+      });
+      document.getElementById("btnOpenData").addEventListener("click", () => {
+        document.getElementById("dataModal").classList.add("open");
+      });
+
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.getElementById(btn.dataset.close).classList.remove("open");
+        });
+      });
+
+      document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) backdrop.classList.remove("open");
+        });
+      });
+
+      el.btnPrevDay.addEventListener("click", () => selectDay(state.selectedDay - 1));
+      el.btnNextDay.addEventListener("click", () => selectDay(state.selectedDay + 1));
+
+      el.timerPresets.addEventListener("click", (e) => {
+        const btn = e.target.closest(".preset-btn");
+        if (!btn) return;
+        setTimerPreset(Number(btn.dataset.sec));
+      });
+      el.btnTimerToggle.addEventListener("click", toggleTimer);
+      el.btnTimerReset.addEventListener("click", () => setTimerPreset(timerTotalSeconds));
+
+      document.getElementById("btnFillerPlus").addEventListener("click", () => {
+        const rec = getDayRecord(state.selectedDay);
+        rec.fillerCount = (rec.fillerCount || 0) + 1;
+        el.fillerCount.textContent = String(rec.fillerCount);
+        saveState();
+      });
+
+      document.getElementById("btnFillerMinus").addEventListener("click", () => {
+        const rec = getDayRecord(state.selectedDay);
+        rec.fillerCount = Math.max(0, (rec.fillerCount || 0) - 1);
+        el.fillerCount.textContent = String(rec.fillerCount);
+        saveState();
+      });
+
+      el.studioNotes.addEventListener("input", (e) => {
+        const rec = getDayRecord(state.selectedDay);
+        rec.notes = e.target.value;
+        saveState();
+        el.noteSaveStatus.textContent = "已保存";
+        renderStats();
+      });
+
+      el.btnCompleteDay.addEventListener("click", () => {
+        const rec = getDayRecord(state.selectedDay);
+        rec.completed = !rec.completed;
+        saveState();
+        renderAll();
+        if (rec.completed) {
+          showToast(`🎉 Day ${String(state.selectedDay).padStart(2, "0")} 打卡成功！`);
+        } else {
+          showToast(`已取消 Day ${String(state.selectedDay).padStart(2, "0")} 的完成标记`);
+        }
+      });
+
+      document.getElementById("btnClearDay").addEventListener("click", () => {
+        if (!confirm(`确定清空 Day ${String(state.selectedDay).padStart(2, "0")} 的打卡、提纲和笔记吗？`)) return;
+        delete state.days[String(state.selectedDay)];
+        saveState();
+        renderAll();
+        showToast("已清空当天记录");
+      });
+
+      document.getElementById("btnDrawPrompt").addEventListener("click", drawRandomPrompt);
+      document.getElementById("btnUseInTimer").addEventListener("click", () => {
+        setTimerPreset(60);
+        toggleTimer();
+        el.studioCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showToast("🎲 60 秒即兴计时已开始，直接开口吧！");
+      });
+
+      // Export / Import / Reset
+      document.getElementById("btnExportJson").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `expression-plan-backup-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("进度备份文件已开始下载");
+      });
+
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result));
+            if (!parsed || typeof parsed !== "object" || typeof parsed.days !== "object") {
+              throw new Error("格式无效");
+            }
+            state = {
+              selectedDay: Math.max(1, Math.min(28, Number(parsed.selectedDay) || 1)),
+              selectedWeek: Math.max(1, Math.min(4, Number(parsed.selectedWeek) || 1)),
+              days: parsed.days
+            };
+            saveState();
+            renderAll();
+            document.getElementById("dataModal").classList.remove("open");
+            showToast("✅ 进度数据导入成功！");
+          } catch (err) {
+            alert("导入失败：请确认选择的是本页面导出的 JSON 备份文件。");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("btnResetAll").addEventListener("click", () => {
+        if (!confirm("确定要重置全部 28 天的打卡和笔记吗？此操作无法撤销。")) return;
+        state = createDefaultState();
+        saveState();
+        renderAll();
+        document.getElementById("dataModal").classList.remove("open");
+        showToast("全部练习进度已重置");
+      });
+
+      // Init
+      renderTimer();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
